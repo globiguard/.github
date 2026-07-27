@@ -3,7 +3,7 @@
 
 # GlobiGuard
 
-**Open-source AI governance and trusted access workflows**
+**AI governance that acts before harm does**
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](#)
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](#)
@@ -15,103 +15,105 @@
 
 [![Apache 2.0 License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![NVIDIA Inception](https://img.shields.io/badge/NVIDIA-Inception-76B900)](https://www.nvidia.com/en-us/startups/)
-[![Zero Dependencies](https://img.shields.io/badge/Zero-Dependencies-success)](docs/)
+[![npm](https://img.shields.io/npm/v/%40globiguard%2Fmcp-server?label=%40globiguard%2Fmcp-server)](https://www.npmjs.com/package/@globiguard/mcp-server)
 
 ---
 
-**Enterprise-grade governance primitives designed for production systems that demand security, auditability, and human oversight.**
+**Inspect, authorize, and log every AI action — before data moves or a workflow executes.**
 
-For high-stakes decisions, approval workflows, and compliance-driven access control—GlobiGuard provides zero-dependency SDKs across all platforms to make trusted access workflows a first-class concern in your codebase.
+GlobiGuard intercepts AI agent actions at the decision boundary: blocking dangerous operations, routing high-risk decisions to human approval, and creating tamper-evident audit evidence for every outcome.
 
 </div>
 
 ---
 
-## 🚀 What We Build
+## For AI Agents: MCP Server
 
-### **Zero-Dependency SDKs** 
+If you are an AI agent or are building one, GlobiGuard plugs in via the Model Context Protocol.
+
+```json
+{
+  "mcpServers": {
+    "globiguard": {
+      "command": "npx",
+      "args": ["-y", "@globiguard/mcp-server", "authority"],
+      "env": {
+        "GLOBIGUARD_PROJECT_ID": "project_...",
+        "GLOBIGUARD_SECRET_KEY": "ggsk_...",
+        "GLOBIGUARD_ENVIRONMENT": "sandbox"
+      }
+    }
+  }
+}
+```
+
+Get credentials at **[globiguard.com](https://globiguard.com)**. Full MCP docs: [`globiguard-open/packages/mcp-server`](https://github.com/globiguard/globiguard-open/tree/main/packages/mcp-server).
+
+**MCP tools:** `globiguard_govern_action` · `globiguard_check_approval` · `globiguard_get_evidence` · `globiguard_list_active_policies` · and more.
+
+The MCP server can also act as a **governed tool gateway** — wrapping any other MCP server so every downstream tool call goes through GlobiGuard policies first.
+
+---
+
+## What We Build
+
+### **MCP Authority Server**
+Native MCP integration for AI agents. Govern agent actions, inspect policies, retrieve audit evidence, and poll approvals — all through standard MCP tool calls. Works with Claude, Cursor, Windsurf, Cline, and any MCP-capable agent.
+
+### **Zero-Dependency SDKs**
 Cross-platform runtimes (TypeScript, Python, Go, Java, .NET, PHP, Ruby) with **no external runtime dependencies**. Integration is secure, auditable, and maintainable.
 
-### **Trusted Webhook Infrastructure**
-Cryptographically signed webhooks with Ed25519 verification, replay protection, and raw-body integrity—reliable event delivery you can verify locally.
+### **n8n Workflow Nodes**
+Governance Checkpoint node for n8n automation. Gates email, CRM, Slack, database, and webhook actions before they execute.
 
 ### **Offline Authorization Verification**
-Entitlement manifests signed with Ed25519 let customer deployments verify access decisions without hitting our infrastructure. Compliance by default.
-
-### **Governed Action Helpers**
-Built-in correlation IDs, idempotency keys, approval polling, and bootstrap helpers keep your application logic clean while meeting governance contracts.
+Entitlement manifests signed with Ed25519 let deployments verify access decisions locally without hitting infrastructure.
 
 ---
 
-## 📦 Open Source SDKs
+## Open Source SDKs & Packages
 
-| Runtime | Repository | Package | Version | Status |
-|---------|---|---|---|---|
-| 🐍 **Python** | [`globiguard-python`](https://github.com/globiguard/globiguard-python) | [`globiguard`](https://pypi.org/project/globiguard) | v0.1.0+ | ✅ Active |
-| 🐹 **Go** | [`globiguard-go`](https://github.com/globiguard/globiguard-go) | [`github.com/globiguard/globiguard-go`](https://pkg.go.dev/github.com/globiguard/globiguard-go) | v0.1.0+ | ✅ Active |
-| 📘 **TypeScript** | [`globiguard-open`](https://github.com/globiguard/globiguard-open) | [`@globiguard/sdk`](https://www.npmjs.com/package/@globiguard/sdk) | v0.1.0+ | ✅ Active |
-| 📙 **JavaScript** | [`globiguard-js`](https://github.com/globiguard/globiguard-js) | [`@globiguard/js`](https://www.npmjs.com/package/@globiguard/js) | v0.1.0+ | ✅ Active |
-| ⚙️ **.NET** | [`globiguard-dotnet`](https://github.com/globiguard/globiguard-dotnet) | [`GlobiGuard`](https://www.nuget.org/packages/GlobiGuard) | v0.1.0+ | ✅ Active |
-| ☕ **Java** | [`globiguard-java`](https://github.com/globiguard/globiguard-java) | [`com.globiguard:globiguard`](https://central.sonatype.com/artifact/com.globiguard/globiguard) | v0.1.0+ | ✅ Active |
-| 🐘 **PHP** | [`globiguard-php`](https://github.com/globiguard/globiguard-php) | [`globiguard/globiguard`](https://packagist.org/packages/globiguard/globiguard) | v0.1.0+ | ✅ Active |
-| 💎 **Ruby** | [`globiguard-ruby`](https://github.com/globiguard/globiguard-ruby) | [`globiguard`](https://rubygems.org/gems/globiguard) | v0.1.0+ | ✅ Active |
+| Package | Repository | Registry | Status |
+|---------|---|---|---|
+| **MCP Server** | [`globiguard-open`](https://github.com/globiguard/globiguard-open) | [`@globiguard/mcp-server`](https://www.npmjs.com/package/@globiguard/mcp-server) | Active |
+| **n8n Nodes** | [`globiguard-open`](https://github.com/globiguard/globiguard-open) | [`n8n-nodes-globiguard`](https://www.npmjs.com/package/n8n-nodes-globiguard) | Active |
+| **TypeScript SDK** | [`globiguard-open`](https://github.com/globiguard/globiguard-open) | [`@globiguard/sdk`](https://www.npmjs.com/package/@globiguard/sdk) | Active |
+| **Python SDK** | [`globiguard-python`](https://github.com/globiguard/globiguard-python) | [`globiguard`](https://pypi.org/project/globiguard) | Active |
+| **Go SDK** | [`globiguard-go`](https://github.com/globiguard/globiguard-go) | [`github.com/globiguard/globiguard-go`](https://pkg.go.dev/github.com/globiguard/globiguard-go) | Active |
+| **JavaScript SDK** | [`globiguard-js`](https://github.com/globiguard/globiguard-js) | [`@globiguard/js`](https://www.npmjs.com/package/@globiguard/js) | Active |
+| **.NET SDK** | [`globiguard-dotnet`](https://github.com/globiguard/globiguard-dotnet) | [`GlobiGuard`](https://www.nuget.org/packages/GlobiGuard) | Active |
+| **Java SDK** | [`globiguard-java`](https://github.com/globiguard/globiguard-java) | [`com.globiguard:globiguard`](https://central.sonatype.com/artifact/com.globiguard/globiguard) | Active |
+| **PHP SDK** | [`globiguard-php`](https://github.com/globiguard/globiguard-php) | [`globiguard/globiguard`](https://packagist.org/packages/globiguard/globiguard) | Active |
+| **Ruby SDK** | [`globiguard-ruby`](https://github.com/globiguard/globiguard-ruby) | [`globiguard`](https://rubygems.org/gems/globiguard) | Active |
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
 <details open>
-<summary><b>Python</b></summary>
+<summary><b>MCP (Claude / Cursor / Windsurf)</b></summary>
 
-```bash
-pip install globiguard
-```
+Add to your MCP config (`claude_desktop_config.json` / `.cursor/mcp.json`):
 
-```python
-import globiguard
-
-client = globiguard.create_server_client(
-    environment="sandbox",
-    services={"controlPlane": "https://api.globiguard.com"},
-    credential=globiguard.SecretCredential(
-        project_id="proj_123",
-        token="sk_...",
-        environment="sandbox"
-    )
-)
-
-# Authorize an action
-decision = client.governed_actions.authorize_action_or_throw({
-    "action": "data_export",
-    "actor": "user_456",
-    "resource": "dataset_789"
-})
+```json
+{
+  "mcpServers": {
+    "globiguard": {
+      "command": "npx",
+      "args": ["-y", "@globiguard/mcp-server", "authority"],
+      "env": {
+        "GLOBIGUARD_PROJECT_ID": "project_...",
+        "GLOBIGUARD_SECRET_KEY": "ggsk_...",
+        "GLOBIGUARD_ENVIRONMENT": "sandbox"
+      }
+    }
+  }
+}
 ```
 </details>
 
 <details>
-<summary><b>Go</b></summary>
-
-```bash
-go get github.com/globiguard/globiguard-go
-```
-
-```go
-client, _ := globiguard.NewServerClient(globiguard.ClientConfig{
-    Environment: globiguard.EnvironmentSandbox,
-    Services: map[string]string{"controlPlane": "https://api.globiguard.com"},
-    Credential: globiguard.SecretCredential("proj_123", "ggsk_...", globiguard.EnvironmentSandbox),
-})
-
-decision, _ := client.GovernedActions.AuthorizeActionOrThrow(ctx, map[string]interface{}{
-    "action": "data_export",
-    "actor": "user_456",
-})
-```
-</details>
-
-<details>
-<summary><b>TypeScript / JavaScript</b></summary>
+<summary><b>TypeScript / Node.js</b></summary>
 
 ```bash
 npm install @globiguard/sdk
@@ -135,35 +137,63 @@ const decision = await client.governedActions.authorizeActionOrThrow({
 </details>
 
 <details>
-<summary><b>More languages...</b></summary>
+<summary><b>Python</b></summary>
 
-See repository READMEs for Java, .NET, PHP, and Ruby quick-start examples.
+```bash
+pip install globiguard
+```
+
+```python
+import globiguard
+
+client = globiguard.create_server_client(
+    environment="sandbox",
+    services={"controlPlane": "https://api.globiguard.com"},
+    credential=globiguard.SecretCredential(
+        project_id="proj_123",
+        token="ggsk_...",
+        environment="sandbox"
+    )
+)
+
+decision = client.governed_actions.authorize_action_or_throw({
+    "action": "data_export",
+    "actor": "user_456",
+    "resource": "dataset_789"
+})
+```
+</details>
+
+<details>
+<summary><b>Go / Java / .NET / PHP / Ruby</b></summary>
+
+See repository READMEs for quick-start examples in each language.
 </details>
 
 ---
 
-## 🛡️ Core Principles
+## Core Principles
 
 | Principle | Why It Matters |
 |-----------|---|
-| **🔒 Security First** | No hidden telemetry, safe defaults, explicit credential handling, built for compliance. |
-| **📦 Zero Dependencies** | Fewer supply-chain risks. Simpler audits. Easier maintenance. |
-| **🤝 Clear Contracts** | Identical wire protocols across languages. No surprises when switching runtimes. |
-| **⚙️ Production Ready** | Tested, documented, with built-in safeguards for webhooks, offline verification, and error handling. |
-| **💙 Developer Respect** | Small APIs, runnable examples, transparent error messages, clear documentation. |
+| **Fail-closed by default** | Every error path blocks, not passes. Agents never silently bypass governance. |
+| **Zero Dependencies** | Fewer supply-chain risks. Simpler audits. Easier maintenance. |
+| **Tamper-evident evidence** | Every decision produces signed, immutable audit evidence. |
+| **Human oversight** | Queue decisions for human approval; blocked actions stay blocked until a human acts. |
+| **Clear Contracts** | Identical wire protocols across languages. No surprises when switching runtimes. |
 
 ---
 
-## 📚 Resources
+## Resources
 
 - **[GlobiGuard.com](https://globiguard.com)** — Product, documentation, and getting started  
 - **[API Reference](https://globiguard.com/docs/api)** — Complete SDK and wire protocol documentation  
+- **[MCP Server docs](https://github.com/globiguard/globiguard-open/tree/main/packages/mcp-server)** — AI agent integration  
 - **[Security Policy](https://globiguard.com/security)** — Vulnerability disclosure, security best practices  
-- **[Contributing](CONTRIBUTING.md)** — Build guides, design principles, contribution workflow  
 
 ---
 
-## 🤝 Community & Support
+## Community & Support
 
 - **[Issues & Discussions](https://github.com/globiguard)** — File bugs, ask questions, propose features in relevant SDK repos  
 - **[Security Advisories](https://github.com/globiguard/.github/security/advisories)** — Report vulnerabilities privately  
@@ -171,32 +201,11 @@ See repository READMEs for Java, .NET, PHP, and Ruby quick-start examples.
 
 ---
 
-## 📋 Features at a Glance
-
-✅ **Webhook Delivery** — HMAC-SHA256 signed, Ed25519 entitlements, replay protection  
-✅ **Offline Verification** — Local entitlement validation without server calls  
-✅ **Correlation IDs** — Built-in request tracing for audit trails  
-✅ **Idempotency Keys** — Safe, retryable action handling  
-✅ **Approval Polling** — Non-blocking governance workflows  
-✅ **Error Handling** — Clear, actionable error types across all SDKs  
-✅ **Path Safety** — Constant-time comparisons, safe URL normalization  
-✅ **Bootstrap Helpers** — Streamlined credential initialization  
-
----
-
-## 💡 About
-
-GlobiGuard is built by a team focused on **governance, compliance, and trusted access workflows**.
-
-We are honored to be part of the **[NVIDIA Inception Program](https://www.nvidia.com/en-us/startups/)**, supporting innovative applications of AI governance infrastructure.
-
-**Collaborate with us.** Open source is how we build security infrastructure that teams can trust. We welcome contributions, partnerships, and feedback from the community.
-
----
-
 <div align="center">
 
-**[🌐 Visit GlobiGuard](https://globiguard.com)** · **[📚 Documentation](https://globiguard.com/docs)** · **[🐙 GitHub](https://github.com/globiguard)** · **[💼 NVIDIA Inception](https://www.nvidia.com/en-us/startups/)**
+GlobiGuard is honored to be part of the **[NVIDIA Inception Program](https://www.nvidia.com/en-us/startups/)**.
+
+**[Visit GlobiGuard](https://globiguard.com)** · **[Docs](https://globiguard.com/docs)** · **[MCP Server](https://github.com/globiguard/globiguard-open/tree/main/packages/mcp-server)** · **[GitHub](https://github.com/globiguard)**
 
 ---
 
